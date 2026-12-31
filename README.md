@@ -15,7 +15,15 @@ npm ci
 npx convex dev
 ```
 
-If prompted, choose **Start without an account**. Leave the server running.
+If Convex asks you to sign in, choose **Start without an account (run Convex locally)**.
+
+At the **What would you like to configure?** prompt, choose **create a new project** and name it `convex-starter`. Choose **local** if asked where to run it.
+
+At the **Set up Convex AI files?** prompt, type `n` and press Enter. The examples don’t need `AGENTS.md` or agent skills.
+
+If Convex selected a cloud deployment automatically, stop the server with Ctrl+C, run `npx convex deployment select local` and restart `npx convex dev`.
+
+Leave the server running.
 
 In a second terminal, open `examples/` and subscribe to the list of active items.
 
