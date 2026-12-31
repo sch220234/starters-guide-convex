@@ -11,7 +11,7 @@ git clone {repo-url}.git
 
 === Start the development server
 
-In the first terminal, change to the directory that contains `package.json`. The lock file fixes the dependency versions that `npm ci` installs.
+In the first terminal, install the versions listed in `package-lock.json` and start Convex.
 
 [source,bash]
 ----
@@ -26,17 +26,17 @@ At the *What would you like to configure?* prompt, choose *create a new project*
 
 At the *Set up Convex AI files?* prompt, type `n` and press Enter. The examples don’t need `AGENTS.md` or agent skills.
 
-If Convex selected a cloud deployment automatically, stop the server with Ctrl+C, run `npx convex deployment select local` and restart `npx convex dev`.
+If Convex selects a cloud deployment, press Ctrl+C and run `npx convex deployment select local`. If no local deployment exists, run `npx convex deployment create local --select`. Restart `npx convex dev`.
 
 The CLI starts a local deployment, sends the functions in `convex/` to it and writes the connection settings to `.env.local`. It also generates TypeScript definitions under `convex/_generated/`. Leave this terminal running while you work <<local>> <<cli>>.
 
 === Check the connection
 
-Open a second terminal in the same `examples/` directory. Wait for the first terminal to report that the functions are ready, then run this command.
+Once the functions are ready, run this command in a second terminal in `examples/`.
 
 [source,bash]
 ----
 npx convex run items:list '{"active":true}'
 ----
 
-On a new deployment, the result is `[]`. The part before the colon identifies the file `convex/items.ts`. The part after it selects the exported function `list`. The final argument is a JSON object. The single quotes keep the shell from removing the double quotes inside it.
+A new deployment returns `[]`. Here, `items:list` calls the `list` function in `convex/items.ts`. Single quotes preserve the double quotes in the JSON argument.

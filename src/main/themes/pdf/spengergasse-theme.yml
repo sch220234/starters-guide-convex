@@ -22,8 +22,6 @@ font:
       bold: GEM_FONTS_DIR/mplus1mn-bold-subset.ttf
       italic: GEM_FONTS_DIR/mplus1mn-italic-subset.ttf
       bold_italic: GEM_FONTS_DIR/mplus1mn-bold_italic-subset.ttf
-  fallbacks:
-    - Knack
 base:
   text_align: left
   font_family: Noto Serif

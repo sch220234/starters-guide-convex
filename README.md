@@ -21,7 +21,7 @@ At the **What would you like to configure?** prompt, choose **create a new proje
 
 At the **Set up Convex AI files?** prompt, type `n` and press Enter. The examples don’t need `AGENTS.md` or agent skills.
 
-If Convex selected a cloud deployment automatically, stop the server with Ctrl+C, run `npx convex deployment select local` and restart `npx convex dev`.
+If Convex selects a cloud deployment, press Ctrl+C and run `npx convex deployment select local`. If no local deployment exists, run `npx convex deployment create local --select`. Restart `npx convex dev`.
 
 Leave the server running.
 
