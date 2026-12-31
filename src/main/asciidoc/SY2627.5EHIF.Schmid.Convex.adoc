@@ -1,0 +1,40 @@
+= A Starter’s Guide to Convex: Reactive databases and backend functions in TypeScript
+Patrick Schmid
+:class: 5EHIF
+:revdate: HTL Spengergasse  ·  2026/27
+:doctype: book
+:lang: en
+:description: An introduction to Convex data modelling, queries, mutations, live subscriptions and transactions, with short TypeScript examples.
+:keywords: Convex, TypeScript, reactive databases, Spengergasse, POS, 5EHIF
+:source-highlighter: rouge
+:rouge-style: github
+:pdf-theme: spengergasse
+:toc:
+:toc-title: Contents
+:toclevels: 2
+:sectnums:
+:chapter-signifier:
+:sectnumlevels: 1
+:sectlinks:
+:reproducible:
+:repo-label: github.com/sch220234/starters-guide-convex
+:repo-url: https://{repo-label}
+:sample: ../../../../examples
+
+include::chapters/01-overview.adoc[]
+
+include::chapters/02-setup.adoc[]
+
+include::chapters/03-schema.adoc[]
+
+include::chapters/04-documents.adoc[]
+
+include::chapters/05-queries.adoc[]
+
+include::chapters/06-subscriptions.adoc[]
+
+include::chapters/07-transactions.adoc[]
+
+include::chapters/08-testing.adoc[]
+
+include::chapters/09-references.adoc[]

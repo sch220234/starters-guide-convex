@@ -1,0 +1,79 @@
+== Testing Convex functions
+
+=== Test one behaviour at a time
+
+A mutation can return a plausible result while storing incorrect data. To check the actual state, read it back. Run both commands from `examples/`.
+
+[source,bash]
+----
+npm run check
+npm test
+----
+
+The first command checks the TypeScript files. The second runs Vitest with `convex-test`, a mock Convex backend. Each test has its own data and runs without a server <<testing>>.
+
+[source,typescript]
+----
+include::{sample}/tests/functions.test.ts[tag=patch]
+----
+
+If the test checked only the active list, deleting the document by mistake would also pass. The second query checks that the same ID and label still exist in the inactive list.
+
+=== What the tests cover
+
+[cols="29,71",options="header"]
+|===
+|Area |Expected result
+
+|Validation
+|Empty labels and strings in place of Booleans are rejected.
+
+|Document identity
+|Two labels can match. Deleting one ID leaves the other intact.
+
+|Query limits
+|Five matches are shown. A sixth is accessible by ID.
+
+|Pagination
+|The next page continues after the last result from the first page.
+
+|Counters
+|The increment is stored. A missing counter raises an error.
+|===
+
+<<<
+
+=== Test concurrent requests
+
+The script `tests/parallel.mjs` checks concurrent writes against a local Convex backend. Leave `npx convex dev` running and use a second terminal.
+
+[source,bash]
+----
+npm run test:live
+----
+
+Each round starts with a new counter at zero. Two independent HTTP clients, `a` and `b`, submit an increment before the script waits for both responses.
+
+[source,javascript]
+----
+include::{sample}/tests/parallel.mjs[tag=parallel,indent=0]
+----
+
+Sorting the two replies accepts either client finishing first. The last assertion checks the database separately. At the end of the round the script deletes the counter it created.
+
+=== Results and limits
+
+With Node.js 24.24.0 and Convex 1.52.0, all nine Vitest tests passed. The local backend test produced the following output.
+
+[source,text]
+----
+20/20 rounds passed. Final value in each round: 2.
+----
+
+The requests can arrive at different times, so these results cannot tell us how often Convex retried a mutation. The test checks the final state. The transaction model in Chapter 7 explains why two successful increments give the expected result <<occ>>.
+
+=== Conclusion
+
+The starting point for a Convex backend is the data a client needs to read and the changes it may request. A query describes the result, an index determines how to find it efficiently, and a mutation keeps related changes together. The same query supports a one-time read and a live subscription.
+
+For a program that needs one answer and exits, a single call is enough. A long-running client benefits from a subscription when other clients can change the data. In both cases the server must check permissions and enforce the rules for each write.

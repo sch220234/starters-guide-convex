@@ -1,0 +1,70 @@
+== Queries and indexes
+
+To list the five newest active documents, the caller needs a condition, a sort order and a limit. The query below takes a Boolean so the caller can also request inactive documents.
+
+=== Select an index range
+
+[source,typescript]
+----
+include::{sample}/convex/items.ts[tag=list]
+----
+
+The index `by_active` groups documents with the same Boolean value. Convex adds `_creationTime` at the end of the index. Within the selected group, `order("desc")` puts the newest documents first <<indexes>>.
+
+The call to `take(5)` returns up to five matches. An empty array tells you there are no matches. A full result leaves open the question of whether more exist <<reading>>.
+
+=== Compare the SQL query
+
+An equivalent SQL query uses the column `created_at` for the creation timestamp.
+
+[source,sql]
+----
+SELECT *
+FROM items
+WHERE active = TRUE
+ORDER BY created_at DESC
+LIMIT 5;
+----
+
+In SQL, the database normally chooses an access plan. In the Convex query above, the developer names the index and describes the range to read. A filter applied after a scan can produce the same result while examining many more documents <<indexes>>.
+
+For example, if the newest 1,000 documents are inactive, a scan in reverse creation order would pass over all 1,000 before finding the first active one. The index lets the query start in the active range.
+
+<<<
+
+=== What happens to the sixth result?
+
+Start with an empty `items` table. The following loop calls the insert mutation six times in order. Each call finishes before the next one starts.
+
+[source,bash]
+----
+for label in a b c d e f; do
+  npx convex run items:add "{\"label\":\"$label\"}"
+done
+npx convex run items:list '{"active":true}'
+----
+
+Read the labels in the output. They appear in the order `f`, `e`, `d`, `c`, `b`. The first document, `a`, is still stored. You can retrieve it with `items:get` using the first ID printed by the loop.
+
+=== Read a page at a time
+
+If users need to reach every match, the query can return a page and a _cursor_. The cursor tells the database where to continue. The function below uses `paginationOptsValidator` from `convex/server` to check the paging arguments <<pagination>>.
+
+[source,typescript]
+----
+include::{sample}/convex/items.ts[tag=page]
+----
+
+[source,bash]
+----
+npx convex run items:page '{
+  "active": true,
+  "paginationOpts": {"numItems": 2, "cursor": null}
+}'
+----
+
+The first response contains `f` and `e` in its `page` array. For the next request, replace `null` with the quoted `continueCursor` string from the response. Keep the same filter. With no intervening changes, the next pair is `d` and `c`. Stop when `isDone` is `true`.
+
+A small preview can use `take`. A complete list needs a way to request the remaining data. Calling `collect()` on an unbounded query would load every match in a single request <<reading>>.
+
+Try changing `take(5)` to `take(3)`. Wait for the development server to update, then run `items:list` and `items:page` again. Only the first result changes because the page size comes from a separate argument. Restore `take(5)` before running the tests.

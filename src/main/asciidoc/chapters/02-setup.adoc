@@ -1,0 +1,34 @@
+== Running Convex locally
+
+=== Get the sample code
+
+Install Git and Node.js 24 with npm. The first run downloads the dependencies and the local Convex backend. The shell commands in this guide work in Bash and Zsh.
+
+[source,bash,subs="+attributes"]
+----
+git clone {repo-url}.git
+----
+
+=== Start the development server
+
+In the first terminal, change to the directory that contains `package.json`. The lock file fixes the dependency versions that `npm ci` installs.
+
+[source,bash]
+----
+cd starters-guide-convex/examples
+npm ci
+npx convex dev
+----
+
+For a fresh setup, select *Start without an account* if prompted. The CLI starts a local deployment, sends the functions in `convex/` to it and writes the connection settings to `.env.local`. It also generates TypeScript definitions under `convex/_generated/`. Leave this terminal running while you work <<local>> <<cli>>.
+
+=== Check the connection
+
+Open a second terminal in the same `examples/` directory. Wait for the first terminal to report that the functions are ready, then run this command.
+
+[source,bash]
+----
+npx convex run items:list '{"active":true}'
+----
+
+On a new deployment, the result is `[]`. The part before the colon identifies the file `convex/items.ts`. The part after it selects the exported function `list`. The final argument is a JSON object. The single quotes keep the shell from removing the double quotes inside it.

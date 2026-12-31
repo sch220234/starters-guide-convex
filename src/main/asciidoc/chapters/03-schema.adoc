@@ -1,0 +1,29 @@
+== Documents and schemas
+
+A Convex table contains _documents_. Like a row in SQL, a document holds named values. A field can also contain a nested object, an array or the ID of another document <<schema>> <<ids>>.
+
+=== The shape of a document
+
+Consider the data that a function passes to the database when it creates a document.
+
+[source,json]
+----
+{ "label": "alpha", "active": true }
+----
+
+Convex adds two fields. `_id` identifies a document, even if another document has the same label. `_creationTime` records its creation time in milliseconds since the Unix epoch. Both fields stay the same when you edit the label <<schema>> <<ids>>.
+
+=== Define the tables
+
+A schema is optional. Defining one in `convex/schema.ts` lets Convex validate documents and generate types for the functions that use them.
+
+[source,typescript]
+----
+include::{sample}/convex/schema.ts[]
+----
+
+The `items` table requires a string and a Boolean. Its index groups documents by `active`. The independent `counters` table stores a number for the transaction example.
+
+=== Changing an existing schema
+
+Adding a required `description` field would invalidate older documents. Start with `v.optional(v.string())`. Update the code that creates documents, fill in missing values on existing ones and check the data before making the field required <<schema>>.

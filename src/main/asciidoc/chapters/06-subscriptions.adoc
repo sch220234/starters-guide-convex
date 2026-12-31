@@ -1,0 +1,34 @@
+== Live queries
+
+A one-time call returns a snapshot. A subscription asks Convex to keep a particular query result up to date. The function and its arguments together identify the result a client wants <<realtime>>.
+
+=== Watch a query in the terminal
+
+Keep the development server running. In a second terminal, start watching the list of active documents.
+
+[source,bash]
+----
+npx convex run items:list '{"active":true}' --watch
+----
+
+The command prints the current result and keeps running. In a third terminal, open `examples/` and insert a document.
+
+[source,bash]
+----
+npx convex run items:add '{"label":"new"}'
+----
+
+The watched list now begins with `new`. If the result was full, the oldest document drops out of the list and stays in the database. Press `Ctrl+C` to stop watching <<cli>>.
+
+=== Subscribe from JavaScript
+
+The script `scripts/watch.mjs` uses `ConvexClient` from `convex/browser`. It reads the deployment URL from `.env.local` and passes a callback to `onUpdate`. Run it with `npm run watch` in the second terminal <<javascript>>.
+
+[source,javascript]
+----
+include::{sample}/scripts/watch.mjs[tag=watch]
+----
+
+The callback prints the labels when the first result arrives and whenever it changes. Insert another document in the third terminal and compare the output. On `Ctrl+C` the script calls `stop()` and closes the client.
+
+Convex tracks what the query read. A write to the separate `counters` table does not affect `items:list`. A subscriber receives the current query result, so counting callback invocations would be an unreliable way to count writes.

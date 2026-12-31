@@ -1,0 +1,70 @@
+== Creating and changing documents
+
+A query reads data. To insert, update or delete a document, use a mutation.
+
+=== Insert a document
+
+In `convex/items.ts`, `add` accepts a label and returns the new ID. The handler uses the context `ctx` to access the database.
+
+[source,typescript]
+----
+include::{sample}/convex/items.ts[tag=add]
+----
+
+The server checks `args` before running the handler. A number fails `v.string()`. A string of spaces passes, so the handler trims it and rejects an empty result. The schema checks the stored document <<validation>> <<writing>>.
+
+[source,bash]
+----
+npx convex run items:add '{"label":"alpha"}'
+----
+
+In the next commands, replace `ID` with the returned ID. Keep one pair of quotes.
+
+=== Read by ID
+
+[source,typescript]
+----
+include::{sample}/convex/items.ts[tag=get]
+----
+
+[source,bash]
+----
+npx convex run items:get '{"id":"ID"}'
+----
+
+The result contains the label, the Boolean and both system fields. A valid ID can refer to a deleted document. In that case `get` returns `null` <<ids>>.
+
+<<<
+
+=== Update a field
+
+An update often changes just one field. The method `patch` merges the supplied fields into the document at the top level. In the following mutation, `label` keeps its previous value because the patch supplies only `active` <<writing>>.
+
+[source,typescript]
+----
+include::{sample}/convex/items.ts[tag=setActive]
+----
+
+[source,bash]
+----
+npx convex run items:setActive '{"id":"ID","active":false}'
+npx convex run items:get '{"id":"ID"}'
+----
+
+The first call returns `true` to say that the document existed. The second call shows `active: false`. The mutation’s return value and the stored Boolean have different meanings.
+
+For a nested object, `patch` replaces the whole field you supply. To keep the other properties inside that object, read it and merge those properties yourself. Use `replace` when you intend to supply all application fields again.
+
+=== Delete a document
+
+[source,typescript]
+----
+include::{sample}/convex/items.ts[tag=remove]
+----
+
+[source,bash]
+----
+npx convex run items:remove '{"id":"ID"}'
+----
+
+Run the command twice. The first call returns `true` and the next returns `false`. If a new document is added with the same label, the old ID still points to the deleted document. A repeated request therefore leaves the new document alone.

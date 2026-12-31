@@ -1,0 +1,64 @@
+== Transactions and actions
+
+Two clients read `0`. Each adds one locally and asks the server to store `1`. Both writes can succeed, yet one increment is lost. A subscription cannot prevent this because both clients might write before either receives an update.
+
+=== Keep the calculation in the mutation
+
+In `convex/counters.ts`, the client sends the ID of the counter. The mutation reads the current value and computes the next one on the server.
+
+[source,typescript]
+----
+include::{sample}/convex/counters.ts[tag=increment]
+----
+
+The read and the write are part of the same transaction. All writes in a mutation commit together. If the handler throws an error, Convex discards the writes from that attempt <<mutations>>.
+
+=== When two writes overlap
+
+With _optimistic concurrency control_, Convex checks at commit time whether the data it read is still valid. Two calls could proceed as follows <<occ>>.
+
+[cols="11,42,47",options="header"]
+|===
+|Step |First call |Second call
+
+|1 |Reads `0` and computes `1`. |Reads `0` and computes `1`.
+|2 |Commits `1`. |Tries to commit using the old read.
+|3 |Returns `1`. |Convex detects the conflict and retries.
+|4 |Finished. |Reads `1`, then commits and returns `2`.
+|===
+
+_Serializability_ means the committed transactions have the same effect as running them one after the other in some order. Either client can finish first. With two successful increments and no other writes, the stored value must be `2`.
+
+<<<
+
+=== Where an action belongs
+
+A mutation may run again after a conflict. An external system, however, has no way of knowing that Convex abandoned the first attempt. If that attempt had sent an email, rolling back a database write could never recall it.
+
+Convex provides _actions_ for code that communicates with other services. An action can make an HTTP request with `fetch`. It accesses the database through queries and mutations, using `ctx.runQuery` and `ctx.runMutation` <<actions>>.
+
+Consider a function that imports data from an external API. The following three steps have different failure modes.
+
+[cols="32,68",options="header"]
+|===
+|Step |What can go wrong?
+
+|Fetch in an action
+|The service times out. The function can stop before it writes anything.
+
+|Validate the response
+|The server returns valid JSON with an unexpected structure. Check the fields before using them.
+
+|Store in a mutation
+|A previous import may have succeeded. Look up the external record’s ID and update or insert in one transaction.
+|===
+
+Each mutation called from an action has its own transaction. If an action calls two mutations and the second one fails, the first can remain committed. Put writes that depend on each other in the same mutation <<actions>> <<mutations>>.
+
+=== Who can call a function?
+
+The sample functions are public and have no login check. Anyone who can reach the deployment can change the sample data. Use a local deployment and fictitious values.
+
+A validator such as `v.id("items")` checks the table an ID belongs to. It cannot tell whether the caller owns the document. For private data, configure authentication and obtain the caller’s identity on the server with `await ctx.auth.getUserIdentity()`. Reject unauthenticated requests and check access to the requested document before reading or writing it <<auth>>.
+
+Code that only other backend functions should invoke can use `internalQuery` or `internalMutation`. For example, an import action could call an internal mutation to store a validated response. Ordinary clients cannot call that mutation directly <<internal>>.

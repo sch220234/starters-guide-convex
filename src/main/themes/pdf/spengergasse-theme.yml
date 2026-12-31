@@ -1,0 +1,168 @@
+extends: default
+brand:
+  text_color: 292937
+  primary_color: AC0E31
+  link_color: $brand_primary_color
+  literal_color: 8B1432
+font:
+  catalog:
+    # Noto Serif supports Latin, Latin-1 Supplement, Latin Extended-A, Greek, Cyrillic, Vietnamese & an assortment of symbols
+    Noto Serif:
+      normal: notoserif-regular.ttf
+      bold: notoserif-bold.ttf
+      italic: notoserif-italic.ttf
+      bold_italic: notoserif-bold-italic.ttf
+    Knack:
+      normal: knack-codeblock.ttf
+      bold: knack-codeblock-bold.ttf
+      italic: knack-codeblock-italic.ttf
+      bold_italic: knack-codeblock-bold-italic.ttf
+    M+ 1mn:
+      normal: GEM_FONTS_DIR/mplus1mn-regular-subset.ttf
+      bold: GEM_FONTS_DIR/mplus1mn-bold-subset.ttf
+      italic: GEM_FONTS_DIR/mplus1mn-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/mplus1mn-bold_italic-subset.ttf
+  fallbacks:
+    - Knack
+base:
+  text_align: left
+  font_family: Noto Serif
+  font_size: 10.7
+  font_color: $brand_text_color
+  line_height_length: 13
+  line_height: 1.24
+title_page:
+  text_align: left
+  title:
+    top: 29vh
+    font_style: bold
+    font_color: '292937'
+    font_size: 33
+    line_height: 1.06
+  subtitle:
+    font_style: normal
+    font_size: 16.4
+    margin_top: 9
+    font_color: $brand_primary_color
+  authors:
+    margin_top: 225
+    content: |-
+      {author}  ·  {class} +
+      pass:[<font size="12" color="AC0E31">POS  ·  Programmieren und Software Engineering</font>]
+    font_color: '292937'
+    font_style: bold
+    font_size: 16
+  revision:
+    margin_top: 8
+    font_size: 11.5
+    font_color: '545565'
+toc:
+  text_align: left
+  line_height: 1.29
+  indent: 18
+  dot_leader:
+    font_color: C9C9D0
+  h2:
+    font_style: bold
+    font_color: $brand_primary_color
+    margin_top: 4
+page:
+  layout: portrait
+  margin: [25mm, 20mm, 23mm, 20mm]
+  size: A4
+vertical_rhythm: 13
+prose:
+  margin_bottom: 9
+block:
+  margin_top: 7
+  margin_bottom: 10
+heading:
+  font_color: $brand_primary_color
+  font_style: bold
+  line_height: 1.06
+  margin_bottom: 11
+  margin_top: 9
+  h2_font_size: 22
+  h2_margin_bottom: 17
+  h3_font_size: 15
+  h3_font_color: '292937'
+  h4_font_color: '292937'
+  h4_font_size: 12
+link:
+  font_color: $brand_link_color
+list:
+  indent: 18
+  item_spacing: 5
+header:
+  height: 18mm
+  padding: [5, 0, 0, 0]
+  line_height: 1
+  font_size: 9
+  font_color: '535560'
+  border_color: D3D4DB
+  border_width: 0.5
+  recto:
+    left:
+      content: 'A Starter’s Guide to Convex'
+    right:
+      content: ''
+  verso:
+    right:
+      content: 'A Starter’s Guide to Convex'
+    left:
+      content: ''
+footer:
+  height: 17mm
+  line_height: 1
+  padding: [10, 0, 0, 0]
+  border_color: D3D4DB
+  border_width: 0.5
+  font_color: '535560'
+  font_size: 9
+  recto:
+    left:
+      content: 'Patrick Schmid   /   5EHIF'
+    right:
+      content: '*{page-number}*   /   {page-count}'
+  verso:
+    left:
+      content: '*{page-number}*   /   {page-count}'
+    right:
+      content: 'Patrick Schmid   /   5EHIF'
+image:
+  align: center
+table:
+  caption_side: bottom
+  cell_padding: [5, 8, 5, 8]
+  border_color: D5D5DC
+  grid_color: D5D5DC
+  font_size: 10
+  head:
+    background_color: F2F2F5
+    font_color: '292937'
+    font_style: bold
+    border_bottom_width: 0.8
+caption:
+  side: bottom
+  font_color: '666774'
+  font_size: 9.2
+  margin_inside: 5
+  margin_outside: 7
+codespan:
+  font_color: $brand_literal_color
+  font_family: Knack
+  font_size: 0.9em
+conum:
+  font_family: Knack
+  font_color: $brand_literal_color
+  font_size: $base_font_size
+  line_height: 4 / 3
+code:
+  font_family: Knack
+  font_size: 9.5
+  line_height: 1.26
+  padding: [8, 12, 8, 12]
+  background_color: F6F6F8
+  border_color: DDDDDF
+  border_width: 0.45
+  border_radius: 1

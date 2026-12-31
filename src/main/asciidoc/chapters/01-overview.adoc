@@ -1,0 +1,34 @@
+== What is Convex?
+
+Run a SQL query in a database console and leave the result open. If someone inserts a row a minute later, the result on your screen stays the same. To see the new row, you have to run the query again.
+
+Convex is a _reactive document database_. A client can request a result once or subscribe to a query. With a subscription, Convex tracks which data the query reads. When a write affects that data, Convex can run the query again and send the changed result to the client <<overview>>.
+
+=== Where the code runs
+
+Convex runs server-side functions alongside the database. You write the functions in TypeScript or JavaScript and give clients a reference to each public function. A web page, a mobile app and a command-line program can all call the same backend.
+
+[cols="22,42,36",options="header"]
+|===
+|Function |What it can do |Typical use
+
+|Query
+|Read a consistent view of the database.
+|Return the latest records.
+
+|Mutation
+|Read and write in one transaction.
+|Change a field or increment a value.
+
+|Action
+|Call external services and invoke other functions.
+|Fetch data from a web API.
+|===
+
+A client that needs live data subscribes to a query. It still sends changes through a mutation. This distinction matters because a query can run many times while the user is looking at the same screen <<overview>>.
+
+=== How to use this guide
+
+The examples assume basic TypeScript and command-line experience. Familiarity with SQL helps when comparing indexes and result sets. You can run every example in a terminal.
+
+The Git repository is {repo-url}[{repo-label}]. Under `examples/`, open `convex/items.ts` for document operations, `scripts/watch.mjs` for a subscription and `convex/counters.ts` for concurrent writes.

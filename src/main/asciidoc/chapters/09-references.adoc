@@ -1,0 +1,28 @@
+[bibliography]
+== References
+
+Convex Developer Hub. All pages were accessed on 30 December 2026.
+
+* [[[overview,1]]] Convex Overview. https://docs.convex.dev/understanding/overview[docs.convex.dev/understanding/overview]
+* [[[local,2]]] Local Deployments for Development. https://docs.convex.dev/cli/local-deployments[docs.convex.dev/cli/local-deployments]
+* [[[cli,3]]] Command Line Interface. https://docs.convex.dev/cli/overview[docs.convex.dev/cli/overview]
+* [[[schema,4]]] Schemas. https://docs.convex.dev/database/schemas[docs.convex.dev/database/schemas]
+* [[[ids,5]]] Document IDs. https://docs.convex.dev/database/document-ids[docs.convex.dev/database/document-ids]
+* [[[validation,6]]] Argument and Return Value Validation. https://docs.convex.dev/functions/validation[docs.convex.dev/functions/validation]
+* [[[writing,7]]] Writing Data. https://docs.convex.dev/database/writing-data[docs.convex.dev/database/writing-data]
+* [[[indexes,8]]] Indexes. https://docs.convex.dev/database/reading-data/indexes/[docs.convex.dev/database/reading-data/indexes/]
+* [[[reading,9]]] Reading Data. https://docs.convex.dev/database/reading-data[docs.convex.dev/database/reading-data]
+* [[[pagination,10]]] Paginated Queries. https://docs.convex.dev/database/pagination[docs.convex.dev/database/pagination]
+* [[[realtime,11]]] Realtime. https://docs.convex.dev/realtime[docs.convex.dev/realtime]
+* [[[javascript,12]]] JavaScript Client. https://docs.convex.dev/client/javascript/overview[docs.convex.dev/client/javascript/overview]
+* [[[mutations,13]]] Mutations. https://docs.convex.dev/functions/mutation-functions[docs.convex.dev/functions/mutation-functions]
+* [[[occ,14]]] OCC and Atomicity. https://docs.convex.dev/database/advanced/occ[docs.convex.dev/database/advanced/occ]
+* [[[actions,15]]] Actions. https://docs.convex.dev/functions/actions[docs.convex.dev/functions/actions]
+* [[[auth,16]]] Auth in Functions. https://docs.convex.dev/auth/functions-auth[docs.convex.dev/auth/functions-auth]
+* [[[internal,17]]] Internal Functions. https://docs.convex.dev/functions/internal-functions[docs.convex.dev/functions/internal-functions]
+* [[[testing,18]]] convex-test. https://docs.convex.dev/testing/convex-test[docs.convex.dev/testing/convex-test]
+
+[discrete]
+=== Source code and document build
+
+The repository {repo-url}[{repo-label}] contains the examples and AsciiDoc source. Run `./mvnw` at the repository root to generate the PDF. The project uses AsciidoctorJ PDF 2.3.18 and the adapted HTL Spengergasse template. The build reads the TypeScript listings directly from the source files.
